@@ -4,7 +4,6 @@ import json
 import re
 import uuid
 from datetime import datetime, timedelta, timezone
-from pathlib import Path
 
 from . import source, verify
 from .store import append, canonical, database, digest, initialize, ledger, load, reject, save
@@ -127,11 +126,11 @@ def authorize(state, role, task, handoff):
         reject("Handoff is stale or does not belong to this role")
 
 
-def advance(db, state, role):
+def advance(db, state, root, role):
     if state["status"] in {"EXECUTING", "REPAIRING"} and state["forge"] and state["probe"]:
         if {"implement", "write-tests", "repair"} & state["pending"].keys():
             return
-        commit = source.candidate(Path(state_root(db)), state["forge"], state["probe"])
+        commit = source.candidate(root, state["forge"], state["probe"])
         state["candidate"] = commit
         state["gates"] = {}
         transition(db, state, role, "VERIFYING", "New candidate built from both branches", [commit])
@@ -149,10 +148,6 @@ def advance(db, state, role):
             repair(db, state, role, evidence, "Independent verification found a defect")
 
 
-def state_root(db):
-    return Path(db.execute("PRAGMA database_list").fetchone()["file"]).parent
-
-
 def repair(db, state, role, evidence, reason):
     if state["repairs"] >= state["max_retries"]:
         transition(db, state, role, "FAILED", "Repair budget exhausted: " + reason, evidence)
@@ -166,7 +161,7 @@ def result_for(db, state, root, role, task, payload):
     if task == "plan":
         validate_plan(payload)
         state["plan"] = payload
-        return {"plan_digest": digest(payload)}
+        return {"plan_digest": digest(payload), "plan": payload}
     if task in {"approve-plan", "review"}:
         review_payload(payload)
         expected = digest(state["plan"]) if task == "approve-plan" else state["candidate"]
@@ -180,6 +175,9 @@ def result_for(db, state, root, role, task, payload):
         required = ("acceptance/coverage.json",) if role == "PROBE" else ("app/main.py",)
         for name in required:
             source.git(root / "repository", "cat-file", "-e", f"{commit}:{name}")
+        if role == "PROBE":
+            coverage = source.git(root / "repository", "show", f"{commit}:acceptance/coverage.json")
+            verify.coverage_map(coverage, [item["id"] for item in state["plan"]["requirements"]])
         state[key] = commit
         return {"commit": commit, "incorporates": state["pending"][task]["artifacts"]}
 
@@ -207,7 +205,7 @@ def complete(db, state, root, role, task, handoff, result):
                            [event["hash"], result["artifact_digest"]])
             else:
                 repair(db, state, role, [event["hash"]], "Release verification found a defect")
-    advance(db, state, role)
+    advance(db, state, root, role)
     state["receipts"][handoff] = {"actor": role, "task": task, "event": event["hash"]}
     save(db, state)
     return {"receipt": state["receipts"][handoff], "status": state["status"],

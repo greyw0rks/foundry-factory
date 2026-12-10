@@ -60,6 +60,19 @@ def options(name, network, path, target, workdir, uid="65534:65534"):
     ]
 
 
+def coverage_map(document, required):
+    try:
+        coverage = json.loads(document)
+    except (TypeError, ValueError):
+        reject("Acceptance needs a valid acceptance/coverage.json")
+    if (not isinstance(coverage, dict) or set(coverage) != set(required)
+            or any(not isinstance(value, list) or not value
+                   or any(not isinstance(item, str) or not item for item in value)
+                   for value in coverage.values())):
+        reject("Coverage must map each requirement ID to a nonempty list of unittest IDs")
+    return coverage
+
+
 def run(root, commit, pin, required, timeout):
     """Return measured outcomes. Infrastructure errors raise and can be retried."""
     if image_id(pin) != pin:
@@ -74,15 +87,7 @@ def run(root, commit, pin, required, timeout):
         if not (project / "app" / "main.py").is_file():
             reject("The candidate is missing app/main.py")
         suite = project / "acceptance"
-        try:
-            coverage = json.loads((suite / "coverage.json").read_text(encoding="utf-8"))
-        except (OSError, ValueError):
-            reject("Acceptance needs a valid acceptance/coverage.json")
-        if (not isinstance(coverage, dict) or set(coverage) != set(required)
-                or any(not isinstance(value, list) or not value
-                       or any(not isinstance(item, str) or not item for item in value)
-                       for value in coverage.values())):
-            reject("Coverage must map each requirement ID to a nonempty list of unittest IDs")
+        coverage = coverage_map((suite / "coverage.json").read_bytes(), required)
         harness = Path(__file__).with_name("harness.py")
         (suite / "_foundry_harness.py").write_bytes(harness.read_bytes())
         try:
@@ -135,4 +140,5 @@ def package(root, commit):
                              compress_type=zipfile.ZIP_DEFLATED)
             archive.writestr(zipfile.ZipInfo("SOURCE_COMMIT"), commit + "\n")
     os.replace(temporary_output, output)
-    return hashlib.file_digest(output.open("rb"), "sha256").hexdigest()
+    with output.open("rb") as stream:
+        return hashlib.file_digest(stream, "sha256").hexdigest()
