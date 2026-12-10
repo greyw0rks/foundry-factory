@@ -1,0 +1,6 @@
+.git
+.foundry
+**/__pycache__
+*.zip
+*.pdf
+evidence

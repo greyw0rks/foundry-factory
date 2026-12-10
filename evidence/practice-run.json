@@ -1,0 +1,924 @@
+{
+  "proof_of_completion": {
+    "run_id": "32659cb8-fa92-4f0f-bf5c-81471e76f002",
+    "status": "COMPLETED",
+    "run_mode": "practice",
+    "source_commit": "e7ef39a32a238e5a5edae470e55f92d3c8573318",
+    "requirements_total": 4,
+    "requirements_verified": 4,
+    "tests_passed": 4,
+    "tests_failed": 0,
+    "verification_gates_passed": 3,
+    "unresolved_critical_findings": 0,
+    "offline_runtime_verified": true,
+    "human_interventions": null,
+    "artifact_digest": "06aa092f024dc5e8cbce06d13781a22f93e01d900a9ce947d639b7b48c168860",
+    "flight_recorder_head": "3661b2c26d255942060c37e0e63e05cd5857afe37cb448fd235e0dfb83119673",
+    "room_reference": null,
+    "repairs": 1,
+    "gate_evidence": {
+      "release": {
+        "event": "28ba75cae5bfbdd8e7a3966558101b5c8f3e440c6277ecca9375db9ac5fe536c",
+        "result": {
+          "artifact_digest": "06aa092f024dc5e8cbce06d13781a22f93e01d900a9ce947d639b7b48c168860",
+          "commit": "e7ef39a32a238e5a5edae470e55f92d3c8573318",
+          "coverage": {
+            "REQ-001": [
+              "test_receipts.Receipts.test_health"
+            ],
+            "REQ-002": [
+              "test_receipts.Receipts.test_totals"
+            ],
+            "REQ-003": [
+              "test_receipts.Receipts.test_invalid_inputs"
+            ],
+            "REQ-004": [
+              "test_receipts.Receipts.test_unknown_routes"
+            ]
+          },
+          "failures": {},
+          "health": true,
+          "image": "sha256:1027b00b5e347f838a953a6788820eaa24d51a61a13570020011bb85b86ae598",
+          "network": "none",
+          "ok": true,
+          "passed": [
+            "test_receipts.Receipts.test_health",
+            "test_receipts.Receipts.test_invalid_inputs",
+            "test_receipts.Receipts.test_totals",
+            "test_receipts.Receipts.test_unknown_routes"
+          ]
+        }
+      },
+      "review": {
+        "event": "4589ad0cd949684848efa49a0956509207dda4d44498aaa537a35725c72dc4eb",
+        "result": {
+          "approved": true,
+          "findings": [],
+          "reference": "e7ef39a32a238e5a5edae470e55f92d3c8573318",
+          "summary": "Fixture review covers the requirements and permitted paths."
+        }
+      },
+      "test": {
+        "event": "7f179b483bdcea866947adb23e770fdfa1887007cfeb0b72307b529d092a7e29",
+        "result": {
+          "commit": "e7ef39a32a238e5a5edae470e55f92d3c8573318",
+          "coverage": {
+            "REQ-001": [
+              "test_receipts.Receipts.test_health"
+            ],
+            "REQ-002": [
+              "test_receipts.Receipts.test_totals"
+            ],
+            "REQ-003": [
+              "test_receipts.Receipts.test_invalid_inputs"
+            ],
+            "REQ-004": [
+              "test_receipts.Receipts.test_unknown_routes"
+            ]
+          },
+          "failures": {},
+          "health": true,
+          "image": "sha256:1027b00b5e347f838a953a6788820eaa24d51a61a13570020011bb85b86ae598",
+          "network": "none",
+          "ok": true,
+          "passed": [
+            "test_receipts.Receipts.test_health",
+            "test_receipts.Receipts.test_invalid_inputs",
+            "test_receipts.Receipts.test_totals",
+            "test_receipts.Receipts.test_unknown_routes"
+          ]
+        }
+      }
+    },
+    "known_limitations": [],
+    "autonomy_attestation": "BAND room history is required to assess human intervention."
+  },
+  "events": [
+    {
+      "actor": "ATLAS",
+      "kind": "run_created",
+      "payload": {
+        "base": "875726cd0f2c9cd2595cca06b7dd98e8f699be0a",
+        "id": "32659cb8-fa92-4f0f-bf5c-81471e76f002",
+        "image": "sha256:1027b00b5e347f838a953a6788820eaa24d51a61a13570020011bb85b86ae598",
+        "max_retries": 1,
+        "mode": "practice",
+        "room": "",
+        "specification_digest": "f5201a2148ad110f8c2b72b88a98f6693db8758dad2d79fc71307db0139d747c",
+        "timeout": 90
+      },
+      "previous_hash": null,
+      "sequence": 1,
+      "timestamp": "2026-12-10T22:44:50.813+00:00",
+      "hash": "54a9ac8e3f8dd2b915f6262db6503cbe759606b3bc6366e55c81867421761819"
+    },
+    {
+      "actor": "ATLAS",
+      "kind": "transition",
+      "payload": {
+        "evidence": [],
+        "from": "CREATED",
+        "reason": "Specification and runtime policy captured",
+        "to": "VALIDATING"
+      },
+      "previous_hash": "54a9ac8e3f8dd2b915f6262db6503cbe759606b3bc6366e55c81867421761819",
+      "sequence": 2,
+      "timestamp": "2026-12-10T22:44:50.814+00:00",
+      "hash": "e0455b9cb688cdcf7713c80d18bde7bab80a40a6a10c31626327ee0a7b132b91"
+    },
+    {
+      "actor": "ATLAS",
+      "kind": "transition",
+      "payload": {
+        "evidence": [],
+        "from": "VALIDATING",
+        "reason": "Planning work is ready",
+        "to": "PLANNING"
+      },
+      "previous_hash": "e0455b9cb688cdcf7713c80d18bde7bab80a40a6a10c31626327ee0a7b132b91",
+      "sequence": 3,
+      "timestamp": "2026-12-10T22:44:50.814+00:00",
+      "hash": "ee0cc2c39f1538cfb45fe6fe19c10e154a20b94d67eeadc3db519c28943babdc"
+    },
+    {
+      "actor": "ATLAS",
+      "kind": "handoff",
+      "payload": {
+        "acceptance_criteria": [],
+        "artifacts": [
+          "875726cd0f2c9cd2595cca06b7dd98e8f699be0a"
+        ],
+        "attempt": 0,
+        "candidate": null,
+        "dependencies": [],
+        "from": "ATLAS",
+        "handoff_id": "1dc9ce857798433cb6d3c7a5e5b0b07a",
+        "known_limitations": [],
+        "required_response": "plan",
+        "run_id": "32659cb8-fa92-4f0f-bf5c-81471e76f002",
+        "summary": "Create the project contract, architecture and acceptance criteria",
+        "task_id": "plan",
+        "to": "ATLAS"
+      },
+      "previous_hash": "ee0cc2c39f1538cfb45fe6fe19c10e154a20b94d67eeadc3db519c28943babdc",
+      "sequence": 4,
+      "timestamp": "2026-12-10T22:44:50.814+00:00",
+      "hash": "2fb113c7c11cd8b4540643fa6855d4bf07ec2141247d97019428fc9ddc2ccbb0"
+    },
+    {
+      "actor": "ATLAS",
+      "kind": "task_completed",
+      "payload": {
+        "candidate": null,
+        "handoff_id": "1dc9ce857798433cb6d3c7a5e5b0b07a",
+        "result": {
+          "plan_digest": "4b7ae01f44a988b9c0722dfcfcaf15d01346a4cf0e40d4495013c88b0b8b29eb"
+        },
+        "task_id": "plan"
+      },
+      "previous_hash": "2fb113c7c11cd8b4540643fa6855d4bf07ec2141247d97019428fc9ddc2ccbb0",
+      "sequence": 5,
+      "timestamp": "2026-12-10T22:44:50.837+00:00",
+      "hash": "c2ed344a0700ff802fb9cf34d79a7c1a470e2c3ce0e99b4edcc88cff6ba8d197"
+    },
+    {
+      "actor": "ATLAS",
+      "kind": "handoff",
+      "payload": {
+        "acceptance_criteria": [
+          "REQ-001",
+          "REQ-002",
+          "REQ-003",
+          "REQ-004"
+        ],
+        "artifacts": [
+          "4b7ae01f44a988b9c0722dfcfcaf15d01346a4cf0e40d4495013c88b0b8b29eb"
+        ],
+        "attempt": 0,
+        "candidate": null,
+        "dependencies": [
+          "plan"
+        ],
+        "from": "ATLAS",
+        "handoff_id": "38a1c2e6518548ee978aba03d2cd8f19",
+        "known_limitations": [],
+        "required_response": "approve-plan",
+        "run_id": "32659cb8-fa92-4f0f-bf5c-81471e76f002",
+        "summary": "Review requirements coverage and architecture",
+        "task_id": "approve-plan",
+        "to": "SENTINEL"
+      },
+      "previous_hash": "c2ed344a0700ff802fb9cf34d79a7c1a470e2c3ce0e99b4edcc88cff6ba8d197",
+      "sequence": 6,
+      "timestamp": "2026-12-10T22:44:50.838+00:00",
+      "hash": "54eaf087e44b2d69492124a619e0d366bc1b4f3bdacf5b778e59a97ee4286cde"
+    },
+    {
+      "actor": "SENTINEL",
+      "kind": "task_completed",
+      "payload": {
+        "candidate": null,
+        "handoff_id": "38a1c2e6518548ee978aba03d2cd8f19",
+        "result": {
+          "approved": true,
+          "findings": [],
+          "reference": "4b7ae01f44a988b9c0722dfcfcaf15d01346a4cf0e40d4495013c88b0b8b29eb",
+          "summary": "Fixture review covers the requirements and permitted paths."
+        },
+        "task_id": "approve-plan"
+      },
+      "previous_hash": "54eaf087e44b2d69492124a619e0d366bc1b4f3bdacf5b778e59a97ee4286cde",
+      "sequence": 7,
+      "timestamp": "2026-12-10T22:44:50.856+00:00",
+      "hash": "200d5cbf11a90efe429f19c35ad7800f4fd094e724443ea6dbc36190d730dd82"
+    },
+    {
+      "actor": "SENTINEL",
+      "kind": "transition",
+      "payload": {
+        "evidence": [
+          "200d5cbf11a90efe429f19c35ad7800f4fd094e724443ea6dbc36190d730dd82"
+        ],
+        "from": "PLANNING",
+        "reason": "Plan approved",
+        "to": "EXECUTING"
+      },
+      "previous_hash": "200d5cbf11a90efe429f19c35ad7800f4fd094e724443ea6dbc36190d730dd82",
+      "sequence": 8,
+      "timestamp": "2026-12-10T22:44:50.857+00:00",
+      "hash": "44f1a04f26a8729635f00fe31df56b2d4b388ca77df40e1f81b87d3894ed9b04"
+    },
+    {
+      "actor": "SENTINEL",
+      "kind": "handoff",
+      "payload": {
+        "acceptance_criteria": [
+          "REQ-001",
+          "REQ-002",
+          "REQ-003",
+          "REQ-004"
+        ],
+        "artifacts": [
+          "200d5cbf11a90efe429f19c35ad7800f4fd094e724443ea6dbc36190d730dd82"
+        ],
+        "attempt": 0,
+        "candidate": null,
+        "dependencies": [
+          "approve-plan"
+        ],
+        "from": "SENTINEL",
+        "handoff_id": "8ea3fe801c7e42bd89d7a50ec7ef4d97",
+        "known_limitations": [],
+        "required_response": "implement",
+        "run_id": "32659cb8-fa92-4f0f-bf5c-81471e76f002",
+        "summary": "Implement the contract in app/",
+        "task_id": "implement",
+        "to": "FORGE"
+      },
+      "previous_hash": "44f1a04f26a8729635f00fe31df56b2d4b388ca77df40e1f81b87d3894ed9b04",
+      "sequence": 9,
+      "timestamp": "2026-12-10T22:44:50.857+00:00",
+      "hash": "e6eb022d84545ce0209f98e2b3dbc2fd7e4d98e2cb180f0d8bee839f1c950b5b"
+    },
+    {
+      "actor": "SENTINEL",
+      "kind": "handoff",
+      "payload": {
+        "acceptance_criteria": [
+          "REQ-001",
+          "REQ-002",
+          "REQ-003",
+          "REQ-004"
+        ],
+        "artifacts": [
+          "200d5cbf11a90efe429f19c35ad7800f4fd094e724443ea6dbc36190d730dd82"
+        ],
+        "attempt": 0,
+        "candidate": null,
+        "dependencies": [
+          "approve-plan"
+        ],
+        "from": "SENTINEL",
+        "handoff_id": "bbd6ca227ee145039a0652cc03fbb7ad",
+        "known_limitations": [],
+        "required_response": "write-tests",
+        "run_id": "32659cb8-fa92-4f0f-bf5c-81471e76f002",
+        "summary": "Write independent tests in acceptance/",
+        "task_id": "write-tests",
+        "to": "PROBE"
+      },
+      "previous_hash": "e6eb022d84545ce0209f98e2b3dbc2fd7e4d98e2cb180f0d8bee839f1c950b5b",
+      "sequence": 10,
+      "timestamp": "2026-12-10T22:44:50.857+00:00",
+      "hash": "ca186cf256a287deaed31fb467c8b1ad6f568d109d2161369f7f564c8bafae2e"
+    },
+    {
+      "actor": "FORGE",
+      "kind": "task_completed",
+      "payload": {
+        "candidate": null,
+        "handoff_id": "8ea3fe801c7e42bd89d7a50ec7ef4d97",
+        "result": {
+          "commit": "fb6759b673b666e42efafbbb87a26b9c34bf5af7",
+          "incorporates": [
+            "200d5cbf11a90efe429f19c35ad7800f4fd094e724443ea6dbc36190d730dd82"
+          ]
+        },
+        "task_id": "implement"
+      },
+      "previous_hash": "ca186cf256a287deaed31fb467c8b1ad6f568d109d2161369f7f564c8bafae2e",
+      "sequence": 11,
+      "timestamp": "2026-12-10T22:44:51.025+00:00",
+      "hash": "9a13fb2e5b982976fe9f41b1ce2b5889e9c05ae84a339aa4511f3b184e770de3"
+    },
+    {
+      "actor": "PROBE",
+      "kind": "task_completed",
+      "payload": {
+        "candidate": null,
+        "handoff_id": "bbd6ca227ee145039a0652cc03fbb7ad",
+        "result": {
+          "commit": "701e456868cd58585daaf24943c8d6f5af159eed",
+          "incorporates": [
+            "200d5cbf11a90efe429f19c35ad7800f4fd094e724443ea6dbc36190d730dd82"
+          ]
+        },
+        "task_id": "write-tests"
+      },
+      "previous_hash": "9a13fb2e5b982976fe9f41b1ce2b5889e9c05ae84a339aa4511f3b184e770de3",
+      "sequence": 12,
+      "timestamp": "2026-12-10T22:44:51.120+00:00",
+      "hash": "bf1413b7c7256fe9bcce34be57ed660c922dfef006d843ef74d14c95c68d321a"
+    },
+    {
+      "actor": "PROBE",
+      "kind": "transition",
+      "payload": {
+        "evidence": [
+          "bc4384bdf1429b80c921538f73658f53261f418c"
+        ],
+        "from": "EXECUTING",
+        "reason": "New candidate built from both branches",
+        "to": "VERIFYING"
+      },
+      "previous_hash": "bf1413b7c7256fe9bcce34be57ed660c922dfef006d843ef74d14c95c68d321a",
+      "sequence": 13,
+      "timestamp": "2026-12-10T22:44:51.145+00:00",
+      "hash": "4784b752fcb12c31cdb918e1f66fbbc3f8f53920bede19138433e9f0155563d8"
+    },
+    {
+      "actor": "PROBE",
+      "kind": "handoff",
+      "payload": {
+        "acceptance_criteria": [
+          "REQ-001",
+          "REQ-002",
+          "REQ-003",
+          "REQ-004"
+        ],
+        "artifacts": [
+          "bc4384bdf1429b80c921538f73658f53261f418c"
+        ],
+        "attempt": 0,
+        "candidate": "bc4384bdf1429b80c921538f73658f53261f418c",
+        "dependencies": [
+          "implement",
+          "write-tests"
+        ],
+        "from": "PROBE",
+        "handoff_id": "120da8a12bd94a4b876bd2d831f475c3",
+        "known_limitations": [],
+        "required_response": "test",
+        "run_id": "32659cb8-fa92-4f0f-bf5c-81471e76f002",
+        "summary": "Run the independent suite on the candidate",
+        "task_id": "test",
+        "to": "PROBE"
+      },
+      "previous_hash": "4784b752fcb12c31cdb918e1f66fbbc3f8f53920bede19138433e9f0155563d8",
+      "sequence": 14,
+      "timestamp": "2026-12-10T22:44:51.145+00:00",
+      "hash": "f30944f05e29c98a0b017242061649b232b17c59365b5e79fa8f58f2fa39c616"
+    },
+    {
+      "actor": "PROBE",
+      "kind": "handoff",
+      "payload": {
+        "acceptance_criteria": [
+          "REQ-001",
+          "REQ-002",
+          "REQ-003",
+          "REQ-004"
+        ],
+        "artifacts": [
+          "bc4384bdf1429b80c921538f73658f53261f418c"
+        ],
+        "attempt": 0,
+        "candidate": "bc4384bdf1429b80c921538f73658f53261f418c",
+        "dependencies": [
+          "implement",
+          "write-tests"
+        ],
+        "from": "PROBE",
+        "handoff_id": "f17c683329c5455aa5f3ebf76fbafc8b",
+        "known_limitations": [],
+        "required_response": "review",
+        "run_id": "32659cb8-fa92-4f0f-bf5c-81471e76f002",
+        "summary": "Review the candidate and test coverage",
+        "task_id": "review",
+        "to": "SENTINEL"
+      },
+      "previous_hash": "f30944f05e29c98a0b017242061649b232b17c59365b5e79fa8f58f2fa39c616",
+      "sequence": 15,
+      "timestamp": "2026-12-10T22:44:51.145+00:00",
+      "hash": "a3fb4a4f7f4438f46a7a9357ef10a6fa6065cc6e3f96cf604fba893c80bbea6a"
+    },
+    {
+      "actor": "SENTINEL",
+      "kind": "task_completed",
+      "payload": {
+        "candidate": "bc4384bdf1429b80c921538f73658f53261f418c",
+        "handoff_id": "f17c683329c5455aa5f3ebf76fbafc8b",
+        "result": {
+          "approved": true,
+          "findings": [],
+          "reference": "bc4384bdf1429b80c921538f73658f53261f418c",
+          "summary": "Fixture review covers the requirements and permitted paths."
+        },
+        "task_id": "review"
+      },
+      "previous_hash": "a3fb4a4f7f4438f46a7a9357ef10a6fa6065cc6e3f96cf604fba893c80bbea6a",
+      "sequence": 16,
+      "timestamp": "2026-12-10T22:44:51.176+00:00",
+      "hash": "97ee94112bf8d9b98bc3f580ba625f9e3d21ea6d899ffa0ac3705d31159d7c74"
+    },
+    {
+      "actor": "PROBE",
+      "kind": "execution_started",
+      "payload": {
+        "candidate": "bc4384bdf1429b80c921538f73658f53261f418c",
+        "handoff_id": "120da8a12bd94a4b876bd2d831f475c3",
+        "task": "test"
+      },
+      "previous_hash": "97ee94112bf8d9b98bc3f580ba625f9e3d21ea6d899ffa0ac3705d31159d7c74",
+      "sequence": 17,
+      "timestamp": "2026-12-10T22:44:51.195+00:00",
+      "hash": "c3d5cc9bfc546c410afd7d39e563041da3b3cbacf75fa819b791145568344d63"
+    },
+    {
+      "actor": "PROBE",
+      "kind": "task_completed",
+      "payload": {
+        "candidate": "bc4384bdf1429b80c921538f73658f53261f418c",
+        "handoff_id": "120da8a12bd94a4b876bd2d831f475c3",
+        "result": {
+          "commit": "bc4384bdf1429b80c921538f73658f53261f418c",
+          "coverage": {
+            "REQ-001": [
+              "test_receipts.Receipts.test_health"
+            ],
+            "REQ-003": [
+              "test_receipts.Receipts.test_invalid_inputs"
+            ]
+          },
+          "failures": {
+            "test_receipts.Receipts.test_totals": "Traceback (most recent call last):\n  File \"/suite/test_receipts.py\", line 21, in test_totals\n    self.assertEqual(self.request(\"POST\", \"/total\", '{\"items\":[0,101,999]}'),\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                     (200, {\"total\": 1100}))\n                     ^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: Tuples differ: (200, {'total': 1101}) != (200, {'total': 1100})\n\nFirst differing element 1:\n{'total': 1101}\n{'total': 1100}\n\n- (200, {'total': 1101})\n?                    ^\n\n+ (200, {'total': 1100})\n?                    ^\n\n",
+            "test_receipts.Receipts.test_unknown_routes": "Traceback (most recent call last):\n  File \"/suite/test_receipts.py\", line 35, in test_unknown_routes\n    self.assertEqual(self.request(\"POST\", \"/total\", '{\"items\":[8]}'), (200, {\"total\": 8}))\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: Tuples differ: (200, {'total': 9}) != (200, {'total': 8})\n\nFirst differing element 1:\n{'total': 9}\n{'total': 8}\n\n- (200, {'total': 9})\n?                 ^\n\n+ (200, {'total': 8})\n?                 ^\n\n"
+          },
+          "health": true,
+          "image": "sha256:1027b00b5e347f838a953a6788820eaa24d51a61a13570020011bb85b86ae598",
+          "network": "none",
+          "ok": false,
+          "passed": [
+            "test_receipts.Receipts.test_health",
+            "test_receipts.Receipts.test_invalid_inputs"
+          ]
+        },
+        "task_id": "test"
+      },
+      "previous_hash": "c3d5cc9bfc546c410afd7d39e563041da3b3cbacf75fa819b791145568344d63",
+      "sequence": 18,
+      "timestamp": "2026-12-10T22:44:59.456+00:00",
+      "hash": "5322ddde0fdadedc060860c54a66a73efff9ac3c8eaf194380178f4e22b08c14"
+    },
+    {
+      "actor": "PROBE",
+      "kind": "transition",
+      "payload": {
+        "evidence": [
+          "bc4384bdf1429b80c921538f73658f53261f418c",
+          "5322ddde0fdadedc060860c54a66a73efff9ac3c8eaf194380178f4e22b08c14",
+          "97ee94112bf8d9b98bc3f580ba625f9e3d21ea6d899ffa0ac3705d31159d7c74"
+        ],
+        "from": "VERIFYING",
+        "reason": "Independent verification found a defect",
+        "to": "REPAIRING"
+      },
+      "previous_hash": "5322ddde0fdadedc060860c54a66a73efff9ac3c8eaf194380178f4e22b08c14",
+      "sequence": 19,
+      "timestamp": "2026-12-10T22:44:59.456+00:00",
+      "hash": "69d59c3fcbaba3935d77df429f59fd6571baed115ce2ed115561bb559943eb54"
+    },
+    {
+      "actor": "PROBE",
+      "kind": "handoff",
+      "payload": {
+        "acceptance_criteria": [
+          "REQ-001",
+          "REQ-002",
+          "REQ-003",
+          "REQ-004"
+        ],
+        "artifacts": [
+          "bc4384bdf1429b80c921538f73658f53261f418c",
+          "5322ddde0fdadedc060860c54a66a73efff9ac3c8eaf194380178f4e22b08c14",
+          "97ee94112bf8d9b98bc3f580ba625f9e3d21ea6d899ffa0ac3705d31159d7c74"
+        ],
+        "attempt": 1,
+        "candidate": "bc4384bdf1429b80c921538f73658f53261f418c",
+        "dependencies": [
+          "test",
+          "review"
+        ],
+        "from": "PROBE",
+        "handoff_id": "d7ca0d3f6fa84459b5b813991ae8fb44",
+        "known_limitations": [],
+        "required_response": "repair",
+        "run_id": "32659cb8-fa92-4f0f-bf5c-81471e76f002",
+        "summary": "Repair findings referenced by the current handoff",
+        "task_id": "repair",
+        "to": "FORGE"
+      },
+      "previous_hash": "69d59c3fcbaba3935d77df429f59fd6571baed115ce2ed115561bb559943eb54",
+      "sequence": 20,
+      "timestamp": "2026-12-10T22:44:59.457+00:00",
+      "hash": "f03b981db521bd8d084dadf2140edd93e2be188ca144fc2974a6a9de47a0a121"
+    },
+    {
+      "actor": "FORGE",
+      "kind": "task_completed",
+      "payload": {
+        "candidate": "bc4384bdf1429b80c921538f73658f53261f418c",
+        "handoff_id": "d7ca0d3f6fa84459b5b813991ae8fb44",
+        "result": {
+          "commit": "1f122edccb219954a8ab335f5fa1d45d9685edc2",
+          "incorporates": [
+            "bc4384bdf1429b80c921538f73658f53261f418c",
+            "5322ddde0fdadedc060860c54a66a73efff9ac3c8eaf194380178f4e22b08c14",
+            "97ee94112bf8d9b98bc3f580ba625f9e3d21ea6d899ffa0ac3705d31159d7c74"
+          ]
+        },
+        "task_id": "repair"
+      },
+      "previous_hash": "f03b981db521bd8d084dadf2140edd93e2be188ca144fc2974a6a9de47a0a121",
+      "sequence": 21,
+      "timestamp": "2026-12-10T22:44:59.589+00:00",
+      "hash": "92951dfa46cbdbbf5379d5f2dacd7c5720f60902c0cfd23bfe178addf14b6564"
+    },
+    {
+      "actor": "FORGE",
+      "kind": "transition",
+      "payload": {
+        "evidence": [
+          "e7ef39a32a238e5a5edae470e55f92d3c8573318"
+        ],
+        "from": "REPAIRING",
+        "reason": "New candidate built from both branches",
+        "to": "VERIFYING"
+      },
+      "previous_hash": "92951dfa46cbdbbf5379d5f2dacd7c5720f60902c0cfd23bfe178addf14b6564",
+      "sequence": 22,
+      "timestamp": "2026-12-10T22:44:59.621+00:00",
+      "hash": "cfd3348eb427cd35ae790d5c9d400af80a442fc02d4970210f55f95c7d91b990"
+    },
+    {
+      "actor": "FORGE",
+      "kind": "handoff",
+      "payload": {
+        "acceptance_criteria": [
+          "REQ-001",
+          "REQ-002",
+          "REQ-003",
+          "REQ-004"
+        ],
+        "artifacts": [
+          "e7ef39a32a238e5a5edae470e55f92d3c8573318"
+        ],
+        "attempt": 1,
+        "candidate": "e7ef39a32a238e5a5edae470e55f92d3c8573318",
+        "dependencies": [
+          "implement",
+          "write-tests"
+        ],
+        "from": "FORGE",
+        "handoff_id": "d327f11fe3014ac191bb5ed93b524f0c",
+        "known_limitations": [],
+        "required_response": "test",
+        "run_id": "32659cb8-fa92-4f0f-bf5c-81471e76f002",
+        "summary": "Run the independent suite on the candidate",
+        "task_id": "test",
+        "to": "PROBE"
+      },
+      "previous_hash": "cfd3348eb427cd35ae790d5c9d400af80a442fc02d4970210f55f95c7d91b990",
+      "sequence": 23,
+      "timestamp": "2026-12-10T22:44:59.621+00:00",
+      "hash": "24820a411e46483628bd7b3238248f9fff920a74b7e82b0825e90c19907d57fa"
+    },
+    {
+      "actor": "FORGE",
+      "kind": "handoff",
+      "payload": {
+        "acceptance_criteria": [
+          "REQ-001",
+          "REQ-002",
+          "REQ-003",
+          "REQ-004"
+        ],
+        "artifacts": [
+          "e7ef39a32a238e5a5edae470e55f92d3c8573318"
+        ],
+        "attempt": 1,
+        "candidate": "e7ef39a32a238e5a5edae470e55f92d3c8573318",
+        "dependencies": [
+          "implement",
+          "write-tests"
+        ],
+        "from": "FORGE",
+        "handoff_id": "c6c7d53bebbc479b8bd620b10a2816b4",
+        "known_limitations": [],
+        "required_response": "review",
+        "run_id": "32659cb8-fa92-4f0f-bf5c-81471e76f002",
+        "summary": "Review the candidate and test coverage",
+        "task_id": "review",
+        "to": "SENTINEL"
+      },
+      "previous_hash": "24820a411e46483628bd7b3238248f9fff920a74b7e82b0825e90c19907d57fa",
+      "sequence": 24,
+      "timestamp": "2026-12-10T22:44:59.621+00:00",
+      "hash": "79462e6b32f2370183a405cd24bde816e79ad1a8f3cc3e9e2fb3e4b78a339359"
+    },
+    {
+      "actor": "SENTINEL",
+      "kind": "task_completed",
+      "payload": {
+        "candidate": "e7ef39a32a238e5a5edae470e55f92d3c8573318",
+        "handoff_id": "c6c7d53bebbc479b8bd620b10a2816b4",
+        "result": {
+          "approved": true,
+          "findings": [],
+          "reference": "e7ef39a32a238e5a5edae470e55f92d3c8573318",
+          "summary": "Fixture review covers the requirements and permitted paths."
+        },
+        "task_id": "review"
+      },
+      "previous_hash": "79462e6b32f2370183a405cd24bde816e79ad1a8f3cc3e9e2fb3e4b78a339359",
+      "sequence": 25,
+      "timestamp": "2026-12-10T22:44:59.647+00:00",
+      "hash": "4589ad0cd949684848efa49a0956509207dda4d44498aaa537a35725c72dc4eb"
+    },
+    {
+      "actor": "PROBE",
+      "kind": "execution_started",
+      "payload": {
+        "candidate": "e7ef39a32a238e5a5edae470e55f92d3c8573318",
+        "handoff_id": "d327f11fe3014ac191bb5ed93b524f0c",
+        "task": "test"
+      },
+      "previous_hash": "4589ad0cd949684848efa49a0956509207dda4d44498aaa537a35725c72dc4eb",
+      "sequence": 26,
+      "timestamp": "2026-12-10T22:44:59.664+00:00",
+      "hash": "1f04ebe8141e631422159d7d29ff039ba235797a8699761b3b885ea4ac2c1506"
+    },
+    {
+      "actor": "PROBE",
+      "kind": "task_completed",
+      "payload": {
+        "candidate": "e7ef39a32a238e5a5edae470e55f92d3c8573318",
+        "handoff_id": "d327f11fe3014ac191bb5ed93b524f0c",
+        "result": {
+          "commit": "e7ef39a32a238e5a5edae470e55f92d3c8573318",
+          "coverage": {
+            "REQ-001": [
+              "test_receipts.Receipts.test_health"
+            ],
+            "REQ-002": [
+              "test_receipts.Receipts.test_totals"
+            ],
+            "REQ-003": [
+              "test_receipts.Receipts.test_invalid_inputs"
+            ],
+            "REQ-004": [
+              "test_receipts.Receipts.test_unknown_routes"
+            ]
+          },
+          "failures": {},
+          "health": true,
+          "image": "sha256:1027b00b5e347f838a953a6788820eaa24d51a61a13570020011bb85b86ae598",
+          "network": "none",
+          "ok": true,
+          "passed": [
+            "test_receipts.Receipts.test_health",
+            "test_receipts.Receipts.test_invalid_inputs",
+            "test_receipts.Receipts.test_totals",
+            "test_receipts.Receipts.test_unknown_routes"
+          ]
+        },
+        "task_id": "test"
+      },
+      "previous_hash": "1f04ebe8141e631422159d7d29ff039ba235797a8699761b3b885ea4ac2c1506",
+      "sequence": 27,
+      "timestamp": "2026-12-10T22:45:06.508+00:00",
+      "hash": "7f179b483bdcea866947adb23e770fdfa1887007cfeb0b72307b529d092a7e29"
+    },
+    {
+      "actor": "PROBE",
+      "kind": "transition",
+      "payload": {
+        "evidence": [
+          "e7ef39a32a238e5a5edae470e55f92d3c8573318",
+          "7f179b483bdcea866947adb23e770fdfa1887007cfeb0b72307b529d092a7e29",
+          "4589ad0cd949684848efa49a0956509207dda4d44498aaa537a35725c72dc4eb"
+        ],
+        "from": "VERIFYING",
+        "reason": "Independent gates accepted the candidate",
+        "to": "INTEGRATING"
+      },
+      "previous_hash": "7f179b483bdcea866947adb23e770fdfa1887007cfeb0b72307b529d092a7e29",
+      "sequence": 28,
+      "timestamp": "2026-12-10T22:45:06.510+00:00",
+      "hash": "24ac2521e2a020a07582c9920bb008b22efbe848183ce07503eaf7c30a6e5b83"
+    },
+    {
+      "actor": "PROBE",
+      "kind": "transition",
+      "payload": {
+        "evidence": [
+          "e7ef39a32a238e5a5edae470e55f92d3c8573318",
+          "7f179b483bdcea866947adb23e770fdfa1887007cfeb0b72307b529d092a7e29",
+          "4589ad0cd949684848efa49a0956509207dda4d44498aaa537a35725c72dc4eb"
+        ],
+        "from": "INTEGRATING",
+        "reason": "Candidate selected for release validation",
+        "to": "PACKAGING"
+      },
+      "previous_hash": "24ac2521e2a020a07582c9920bb008b22efbe848183ce07503eaf7c30a6e5b83",
+      "sequence": 29,
+      "timestamp": "2026-12-10T22:45:06.511+00:00",
+      "hash": "b7d543513552ddda395338b4efe20519fe78a9175dd783cb90774644a47ed092"
+    },
+    {
+      "actor": "PROBE",
+      "kind": "transition",
+      "payload": {
+        "evidence": [
+          "e7ef39a32a238e5a5edae470e55f92d3c8573318",
+          "7f179b483bdcea866947adb23e770fdfa1887007cfeb0b72307b529d092a7e29",
+          "4589ad0cd949684848efa49a0956509207dda4d44498aaa537a35725c72dc4eb"
+        ],
+        "from": "PACKAGING",
+        "reason": "Release engineer must reproduce verification",
+        "to": "RELEASE_CHECK"
+      },
+      "previous_hash": "b7d543513552ddda395338b4efe20519fe78a9175dd783cb90774644a47ed092",
+      "sequence": 30,
+      "timestamp": "2026-12-10T22:45:06.512+00:00",
+      "hash": "64a1915c9feac3df7e8cf5374df71660fb27e96ecc9e1e25216564a25ca79935"
+    },
+    {
+      "actor": "PROBE",
+      "kind": "handoff",
+      "payload": {
+        "acceptance_criteria": [
+          "REQ-001",
+          "REQ-002",
+          "REQ-003",
+          "REQ-004"
+        ],
+        "artifacts": [
+          "e7ef39a32a238e5a5edae470e55f92d3c8573318",
+          "7f179b483bdcea866947adb23e770fdfa1887007cfeb0b72307b529d092a7e29",
+          "4589ad0cd949684848efa49a0956509207dda4d44498aaa537a35725c72dc4eb"
+        ],
+        "attempt": 1,
+        "candidate": "e7ef39a32a238e5a5edae470e55f92d3c8573318",
+        "dependencies": [
+          "test",
+          "review"
+        ],
+        "from": "PROBE",
+        "handoff_id": "df9a7a3bf0894ef5b1f17965e0c83274",
+        "known_limitations": [],
+        "required_response": "release",
+        "run_id": "32659cb8-fa92-4f0f-bf5c-81471e76f002",
+        "summary": "Recheck the reviewed candidate in a clean container",
+        "task_id": "release",
+        "to": "RELAY"
+      },
+      "previous_hash": "64a1915c9feac3df7e8cf5374df71660fb27e96ecc9e1e25216564a25ca79935",
+      "sequence": 31,
+      "timestamp": "2026-12-10T22:45:06.512+00:00",
+      "hash": "4d295d161a01b2a9b73ad74396a34efffdf0a645c5d67a36bf0386e98a2f300b"
+    },
+    {
+      "actor": "RELAY",
+      "kind": "execution_started",
+      "payload": {
+        "candidate": "e7ef39a32a238e5a5edae470e55f92d3c8573318",
+        "handoff_id": "df9a7a3bf0894ef5b1f17965e0c83274",
+        "task": "release"
+      },
+      "previous_hash": "4d295d161a01b2a9b73ad74396a34efffdf0a645c5d67a36bf0386e98a2f300b",
+      "sequence": 32,
+      "timestamp": "2026-12-10T22:45:06.556+00:00",
+      "hash": "51a2a0063d4768c6a00b23130d786c0ecf6de2ad6d51f8b7295ccadacd28fa6a"
+    },
+    {
+      "actor": "RELAY",
+      "kind": "task_completed",
+      "payload": {
+        "candidate": "e7ef39a32a238e5a5edae470e55f92d3c8573318",
+        "handoff_id": "df9a7a3bf0894ef5b1f17965e0c83274",
+        "result": {
+          "artifact_digest": "06aa092f024dc5e8cbce06d13781a22f93e01d900a9ce947d639b7b48c168860",
+          "commit": "e7ef39a32a238e5a5edae470e55f92d3c8573318",
+          "coverage": {
+            "REQ-001": [
+              "test_receipts.Receipts.test_health"
+            ],
+            "REQ-002": [
+              "test_receipts.Receipts.test_totals"
+            ],
+            "REQ-003": [
+              "test_receipts.Receipts.test_invalid_inputs"
+            ],
+            "REQ-004": [
+              "test_receipts.Receipts.test_unknown_routes"
+            ]
+          },
+          "failures": {},
+          "health": true,
+          "image": "sha256:1027b00b5e347f838a953a6788820eaa24d51a61a13570020011bb85b86ae598",
+          "network": "none",
+          "ok": true,
+          "passed": [
+            "test_receipts.Receipts.test_health",
+            "test_receipts.Receipts.test_invalid_inputs",
+            "test_receipts.Receipts.test_totals",
+            "test_receipts.Receipts.test_unknown_routes"
+          ]
+        },
+        "task_id": "release"
+      },
+      "previous_hash": "51a2a0063d4768c6a00b23130d786c0ecf6de2ad6d51f8b7295ccadacd28fa6a",
+      "sequence": 33,
+      "timestamp": "2026-12-10T22:45:13.976+00:00",
+      "hash": "28ba75cae5bfbdd8e7a3966558101b5c8f3e440c6277ecca9375db9ac5fe536c"
+    },
+    {
+      "actor": "RELAY",
+      "kind": "transition",
+      "payload": {
+        "evidence": [
+          "28ba75cae5bfbdd8e7a3966558101b5c8f3e440c6277ecca9375db9ac5fe536c",
+          "06aa092f024dc5e8cbce06d13781a22f93e01d900a9ce947d639b7b48c168860"
+        ],
+        "from": "RELEASE_CHECK",
+        "reason": "Release verified and integrated",
+        "to": "COMPLETED"
+      },
+      "previous_hash": "28ba75cae5bfbdd8e7a3966558101b5c8f3e440c6277ecca9375db9ac5fe536c",
+      "sequence": 34,
+      "timestamp": "2026-12-10T22:45:13.976+00:00",
+      "hash": "3661b2c26d255942060c37e0e63e05cd5857afe37cb448fd235e0dfb83119673"
+    }
+  ],
+  "plan": {
+    "architecture": "Standard-library HTTP server with stateless integer arithmetic.",
+    "assumptions": [
+      "A local Python container image is preloaded."
+    ],
+    "definition_of_done": "All four acceptance criteria, source review and fresh offline verification pass.",
+    "delivery": "Run app/main.py on port 8080 and exercise it from a separate test container.",
+    "requirements": [
+      {
+        "acceptance": "Return 200 and status ok.",
+        "id": "REQ-001",
+        "statement": "Report health"
+      },
+      {
+        "acceptance": "Sum integers, including zero.",
+        "id": "REQ-002",
+        "statement": "Total receipt cents"
+      },
+      {
+        "acceptance": "Return 400 for invalid items.",
+        "id": "REQ-003",
+        "statement": "Reject invalid inputs"
+      },
+      {
+        "acceptance": "Return 404 and retain no state.",
+        "id": "REQ-004",
+        "statement": "Reject unknown routes"
+      }
+    ]
+  }
+}

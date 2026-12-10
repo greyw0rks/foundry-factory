@@ -1,0 +1,103 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "FOUNDRY handoff",
+  "type": "object",
+  "required": [
+    "handoff_id",
+    "run_id",
+    "from",
+    "to",
+    "task_id",
+    "dependencies",
+    "summary",
+    "candidate",
+    "attempt",
+    "artifacts",
+    "required_response",
+    "known_limitations",
+    "acceptance_criteria"
+  ],
+  "properties": {
+    "handoff_id": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{32}$"
+    },
+    "run_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "from": {
+      "enum": [
+        "ATLAS",
+        "FORGE",
+        "PROBE",
+        "SENTINEL",
+        "RELAY"
+      ]
+    },
+    "to": {
+      "enum": [
+        "ATLAS",
+        "FORGE",
+        "PROBE",
+        "SENTINEL",
+        "RELAY"
+      ]
+    },
+    "task_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "dependencies": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 1
+    },
+    "candidate": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[a-f0-9]{40}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "attempt": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "artifacts": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "required_response": {
+      "type": "string",
+      "minLength": 1
+    },
+    "known_limitations": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "acceptance_criteria": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^REQ-[0-9]{3,}$"
+      }
+    }
+  }
+}

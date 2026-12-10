@@ -1,0 +1,6 @@
+{
+  "REQ-001": ["test_receipts.Receipts.test_health"],
+  "REQ-002": ["test_receipts.Receipts.test_totals"],
+  "REQ-003": ["test_receipts.Receipts.test_invalid_inputs"],
+  "REQ-004": ["test_receipts.Receipts.test_unknown_routes"]
+}
