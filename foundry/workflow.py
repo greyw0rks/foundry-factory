@@ -8,7 +8,7 @@ from datetime import datetime, timedelta, timezone
 from . import source, verify
 from .store import append, canonical, database, digest, initialize, ledger, load, reject, save
 
-TERMINAL = {"COMPLETED", "FAILED", "CANCELLED", "SAFETY_TERMINATED"}
+TERMINAL = {"COMPLETED", "FAILED", "CANCELLED", "SAFETY_TERMINATED", "BUDGET_EXCEEDED"}
 TASKS = {
     "plan": ("ATLAS", (), "Create the project contract, architecture and acceptance criteria"),
     "approve-plan": ("SENTINEL", ("plan",), "Review requirements coverage and architecture"),
@@ -43,7 +43,12 @@ def assign(db, state, actor, tasks, refs=()):
         append(db, actor, "handoff", handoff)
 
 
-def create(root, specification, *, mode, image, retries, room, timeout=90):
+def create(root, specification, *, mode, image, retries, room, timeout=90,
+           profile="python", test_image=None, base_repository=None):
+    if mode not in {"practice", "band", "supervised"}:
+        reject("Unsupported supervision mode")
+    if profile not in verify.PROFILES:
+        reject("Unknown runtime profile")
     if mode == "band" and not room.strip():
         reject("BAND mode requires a room reference")
     if not specification.strip() or len(specification.encode()) > 512_000:
@@ -53,18 +58,20 @@ def create(root, specification, *, mode, image, retries, room, timeout=90):
     if root.exists():
         reject("Choose a new run directory")
     pin = verify.image_id(image)
+    test_pin = verify.image_id(test_image or verify.PROFILES["python"]["image"]) if profile != "python" else pin
     root.mkdir(parents=True, mode=0o700)
-    base = source.seed(root, specification)
+    base = source.seed(root, specification, base_repository)
     initialize(root / "state.sqlite3")
     state = {
         "id": str(uuid.uuid4()), "mode": mode, "room": room, "specification_digest": digest(specification),
         "status": "CREATED", "base": base, "image": pin, "timeout": timeout, "max_retries": retries,
+        "profile": profile, "test_image": test_pin, "human_interventions": 0,
         "repairs": 0, "plan_revisions": 0, "pending": {}, "plan": None, "candidate": None,
         "forge": None, "probe": None, "gates": {}, "receipts": {}, "leases": {},
     }
     with database(root, write=True) as db:
         append(db, "ATLAS", "run_created", {k: state[k] for k in (
-            "id", "mode", "room", "specification_digest", "base", "image", "max_retries", "timeout")})
+            "id", "mode", "room", "specification_digest", "base", "image", "profile", "test_image", "max_retries", "timeout")})
         transition(db, state, "ATLAS", "VALIDATING", "Specification and runtime policy captured")
         transition(db, state, "ATLAS", "PLANNING", "Planning work is ready")
         assign(db, state, "ATLAS", ("plan",), [base])
@@ -140,12 +147,46 @@ def advance(db, state, root, role):
         review = state["gates"]["review"]
         evidence = [state["candidate"], test["event"], review["event"]]
         if test["result"]["ok"] and review["result"]["approved"]:
-            transition(db, state, role, "INTEGRATING", "Independent gates accepted the candidate", evidence)
-            transition(db, state, role, "PACKAGING", "Candidate selected for release validation", evidence)
-            transition(db, state, role, "RELEASE_CHECK", "Release engineer must reproduce verification", evidence)
-            assign(db, state, role, ("release",), evidence)
+            if state["mode"] == "supervised":
+                transition(db, state, role, "AWAITING_APPROVAL", "Operator release checkpoint", evidence)
+            else:
+                queue_release(db, state, role, evidence)
         else:
             repair(db, state, role, evidence, "Independent verification found a defect")
+
+
+def queue_release(db, state, actor, evidence):
+    transition(db, state, actor, "INTEGRATING", "Independent gates accepted the candidate", evidence)
+    transition(db, state, actor, "PACKAGING", "Candidate selected for release validation", evidence)
+    transition(db, state, actor, "RELEASE_CHECK", "Release engineer must reproduce verification", evidence)
+    assign(db, state, actor, ("release",), evidence)
+
+
+def operator(root, action, reason):
+    with database(root, write=True) as db:
+        state = load(db)
+        if state["status"] in TERMINAL:
+            reject("Run has reached a terminal state")
+        if action == "approve":
+            if state["mode"] != "supervised" or state["status"] != "AWAITING_APPROVAL":
+                reject("An operator may approve only a supervised release checkpoint")
+            state["human_interventions"] = state.get("human_interventions", 0) + 1
+            event = append(db, "OPERATOR", "intervention", {"action": action, "reason": reason})
+            queue_release(db, state, "OPERATOR", [event["hash"], state["candidate"]])
+        elif action == "cancel":
+            if state["mode"] == "band":
+                reject("The evaluated run does not accept operator steering")
+            state["pending"] = {}
+            state["human_interventions"] = state.get("human_interventions", 0) + 1
+            event = append(db, "OPERATOR", "intervention", {"action": action, "reason": reason})
+            transition(db, state, "OPERATOR", "CANCELLED", reason, [event["hash"]])
+        elif action == "budget":
+            state["pending"] = {}
+            transition(db, state, "CONTROLLER", "BUDGET_EXCEEDED", reason)
+        else:
+            reject("Unsupported operator action")
+        save(db, state)
+        return public(state)
 
 
 def repair(db, state, role, evidence, reason):
@@ -172,7 +213,7 @@ def result_for(db, state, root, role, task, payload):
         baseline = state["forge"] if task == "repair" else state["base"]
         commit = source.submission(root, role, baseline)
         key = "probe" if role == "PROBE" else "forge"
-        required = ("acceptance/coverage.json",) if role == "PROBE" else ("app/main.py",)
+        required = ("acceptance/coverage.json",) if role == "PROBE" else (f"app/{verify.PROFILES[state.get('profile', 'python')]['entry']}",)
         for name in required:
             source.git(root / "repository", "cat-file", "-e", f"{commit}:{name}")
         if role == "PROBE":
@@ -237,7 +278,8 @@ def finish(root, role, task, handoff, payload=None):
         save(db, state)
     try:
         requirements = [item["id"] for item in state["plan"]["requirements"]]
-        result = verify.run(root, state["candidate"], state["image"], requirements, state["timeout"])
+        result = verify.run(root, state["candidate"], state["image"], requirements, state["timeout"],
+                            profile=state.get("profile", "python"), test_image=state.get("test_image"))
     except Exception:
         with database(root, write=True) as db:
             current = load(db)
@@ -254,7 +296,7 @@ def finish(root, role, task, handoff, payload=None):
             reject("Execution results do not match the active lease and candidate")
         current["leases"].pop(handoff)
         if task == "release" and result["ok"]:
-            result["artifact_digest"] = verify.package(root, current["candidate"])
+            result["artifact_digest"] = verify.package(root, current["candidate"], profile=current.get("profile", "python"))
             source.promote(root, current["candidate"], current["base"])
         return complete(db, current, root, role, task, handoff, result)
 
@@ -283,7 +325,8 @@ def proof(root, state, events):
                                           for gate in gates.values()),
         "unresolved_critical_findings": sum(f["severity"] == "critical" for f in findings),
         "offline_runtime_verified": bool(release.get("ok") and release.get("network") == "none"),
-        "human_interventions": None, "artifact_digest": artifact,
+        "human_interventions": (None if state["mode"] == "band"
+                                else state.get("human_interventions", 0)), "artifact_digest": artifact,
         "flight_recorder_head": events[-1]["hash"], "room_reference": state["room"] or None,
         "repairs": state["repairs"], "gate_evidence": gates, "known_limitations": findings,
         "autonomy_attestation": "BAND room history is required to assess human intervention.",

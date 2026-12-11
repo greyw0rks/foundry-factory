@@ -8,7 +8,7 @@ from pathlib import Path
 PROJECT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PROJECT))
 
-from foundry import source, workflow
+from foundry import source, verify, workflow
 from foundry.store import database, digest, ledger, load
 
 FIXTURE = PROJECT / "benchmarks" / "fixture"
@@ -30,11 +30,16 @@ PLAN = {
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("run", type=Path)
-    parser.add_argument("--image", default="python:3.13-slim")
+    parser.add_argument("--profile", choices=tuple(verify.PROFILES), default="python")
+    parser.add_argument("--image")
     args = parser.parse_args()
     root = args.run.resolve()
-    view = workflow.create(root, SPEC.read_text(), mode="practice", image=args.image, retries=1,
-                           room="")
+    runtime = verify.PROFILES[args.profile]
+    specification = SPEC.read_text().replace("Python HTTP service", f"{args.profile.title()} HTTP service")
+    gold_plan = dict(PLAN, architecture=f"{args.profile.title()} standard-library HTTP server with stateless integer arithmetic.",
+                     delivery=f"Run app/{runtime['entry']} on port 8080 and exercise it from a separate test container.")
+    view = workflow.create(root, specification, mode="practice", image=args.image or runtime["image"],
+                           retries=1, room="", profile=args.profile)
 
     def send(task, payload=None, role=None, handoff_id=None):
         nonlocal view
@@ -58,16 +63,22 @@ def main():
         return {"approved": True, "reference": reference,
                 "summary": "Fixture review covers the requirements and permitted paths.", "findings": []}
 
-    send("plan", PLAN)
-    send("approve-plan", review(digest(PLAN)))
+    send("plan", gold_plan)
+    send("approve-plan", review(digest(gold_plan)))
     assert set(view["pending"]) == {"implement", "write-tests"}
     forge = root / "worktrees" / "forge"
     probe = root / "worktrees" / "probe"
-    shutil.copytree(FIXTURE / "app", forge / "app")
+    (forge / "app").mkdir()
+    for name in (runtime["entry"], "LICENSE"):
+        shutil.copy2(FIXTURE / "app" / name, forge / "app" / name)
     shutil.copytree(FIXTURE / "acceptance", probe / "acceptance")
-    program = forge / "app" / "main.py"
+    program = forge / "app" / runtime["entry"]
     corrected = program.read_text()
-    program.write_text(corrected.replace("sum(items)", "sum(items) + 1"))
+    if args.profile == "python":
+        broken = corrected.replace("sum(items)", "sum(items) + 1")
+    else:
+        broken = corrected.replace("{total}", "{total: total + 1}")
+    program.write_text(broken)
     commit("forge", "Implement receipt totals with a seeded functional regression")
     commit("probe", "Specify black-box receipt acceptance")
     send("implement")

@@ -27,13 +27,21 @@ def head(path):
     return git(path, "rev-parse", "HEAD").decode().strip()
 
 
-def seed(root, spec):
+def seed(root, spec, baseline=None):
     repository = root / "repository"
     repository.mkdir()
     git(repository, "init", "--object-format=sha1", "-b", "main")
+    if baseline is not None:
+        if not baseline.is_dir():
+            reject("The base repository must be a local Git checkout")
+        git(repository, "fetch", "--no-tags", "--", str(baseline.resolve()), "HEAD")
+        git(repository, "reset", "--hard", "FETCH_HEAD")
+        # Replace the specification capture inside this new run only.
+        if (repository / "SPEC.md").is_symlink():
+            (repository / "SPEC.md").unlink()
     (repository / "SPEC.md").write_text(spec, encoding="utf-8")
     git(repository, "add", "SPEC.md")
-    git(repository, "commit", "-m", "Capture project specification")
+    git(repository, "commit", "--allow-empty", "-m", "Capture project specification")
     (root / "worktrees").mkdir()
     for role in ROLES:
         git(repository, "worktree", "add", "-b", role.lower(),

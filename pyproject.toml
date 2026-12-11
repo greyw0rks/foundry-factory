@@ -16,3 +16,6 @@ foundry = "foundry.__main__:main"
 
 [tool.setuptools.packages.find]
 include = ["foundry"]
+
+[tool.setuptools.package-data]
+foundry = ["web/*"]

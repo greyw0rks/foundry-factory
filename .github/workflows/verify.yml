@@ -10,6 +10,9 @@ permissions:
 jobs:
   practice:
     runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        profile: [python, node]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -17,10 +20,12 @@ jobs:
           python-version: "3.13"
       - run: python -m unittest discover -s tests -v
       - run: docker pull python:3.13-slim
-      - run: python benchmarks/practice.py .foundry/ci-run > practice-evidence.json
+      - if: matrix.profile == 'node'
+        run: docker pull node:24-slim
+      - run: python benchmarks/practice.py .foundry/ci-run --profile ${{ matrix.profile }} > practice-evidence.json
       - uses: actions/upload-artifact@v4
         with:
-          name: local-practice
+          name: local-practice-${{ matrix.profile }}
           path: |
             practice-evidence.json
             .foundry/ci-run/release.zip

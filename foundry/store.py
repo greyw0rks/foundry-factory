@@ -2,7 +2,7 @@
 import hashlib
 import json
 import sqlite3
-from contextlib import contextmanager
+from contextlib import closing, contextmanager
 from datetime import datetime, timezone
 
 
@@ -43,7 +43,7 @@ def database(root, write=False):
 
 
 def initialize(path):
-    with sqlite3.connect(path) as connection:
+    with closing(sqlite3.connect(path)) as connection:
         connection.executescript("""
             CREATE TABLE checkpoint (id INTEGER PRIMARY KEY CHECK(id=1), document TEXT NOT NULL);
             CREATE TABLE events (seq INTEGER PRIMARY KEY, document TEXT NOT NULL, hash TEXT NOT NULL);

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#f2efe8">
+  <title>FOUNDRY · Command Center</title>
+  <link rel="icon" href="/spark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/ui.css">
+  <script defer src="/ui.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="shell">
+    <aside class="sidebar">
+      <a href="#overview" class="brand"><img src="/spark.svg" alt="" width="38" height="38">FOUNDRY</a>
+      <nav aria-label="Workspace" id="nav">
+        <p>Operations</p>
+        <a href="#overview" data-view="overview">Command Center</a>
+        <a href="#runs" data-view="runs">Engineering runs</a>
+        <a href="#benchmarks" data-view="benchmarks">Benchmarks</a>
+        <p>Configuration</p>
+        <a href="#agents" data-view="agents">Agent Workforce</a>
+        <a href="#projects" data-view="projects">Repositories</a>
+        <a href="#memory" data-view="memory">Memory Vault</a>
+        <a href="#models" data-view="models">Model Lab</a>
+        <a href="#integrations" data-view="integrations">Integrations</a>
+        <a href="#policies" data-view="policies">Policies</a>
+        <a href="#audit" data-view="audit" data-owner>Workspace audit</a>
+      </nav>
+      <div class="identity">
+        <span class="signal" aria-hidden="true"></span>
+        <div><strong id="workspace-name">Local workspace</strong><p id="role-name">Workspace access</p></div>
+        <button type="button" class="text-button" id="sign-out" hidden>Sign out</button>
+      </div>
+    </aside>
+    <main id="main" tabindex="-1">
+      <header class="topbar"><span id="breadcrumb">Workspace / Command Center</span><span id="connectivity" aria-live="polite">Connecting</span></header>
+      <div id="banner" role="alert" hidden></div>
+      <section id="content" aria-label="Workspace content"></section>
+    </main>
+  </div>
+  <dialog id="modal" aria-labelledby="modal-title"></dialog>
+  <template id="login">
+    <div class="welcome"><img src="/spark.svg" alt="" width="54" height="54">
+      <h1>Open your workspace</h1>
+      <p>Enter a FOUNDRY workspace key to view runs, evidence and configuration.</p>
+      <form id="login-form">
+        <label for="key">Workspace key</label>
+        <input id="key" name="key" type="password" required autocomplete="off" spellcheck="false">
+        <button type="submit" class="primary">Open Command Center</button>
+      </form>
+    </div>
+  </template>
+</body>
+</html>

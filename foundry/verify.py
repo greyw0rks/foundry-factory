@@ -13,14 +13,18 @@ from .source import snapshot
 from .store import reject
 
 IMAGE_ID = re.compile(r"sha256:[a-f0-9]{64}\Z")
-DOCKERFILE = """ARG BASE_IMAGE=python:3.13-slim
-FROM ${BASE_IMAGE}
+PROFILES = {
+    "python": {"image": "python:3.13-slim", "command": "python", "entry": "main.py"},
+    "node": {"image": "node:24-slim", "command": "node", "entry": "main.js"},
+}
+DOCKERFILE = """ARG BASE_IMAGE={image}
+FROM ${{BASE_IMAGE}}
 WORKDIR /app
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 HOME=/tmp PORT=8080
 COPY app/ /app/
 USER 65534:65534
 EXPOSE 8080
-CMD ["python", "main.py"]
+CMD ["{command}", "{entry}"]
 """
 
 
@@ -73,10 +77,14 @@ def coverage_map(document, required):
     return coverage
 
 
-def run(root, commit, pin, required, timeout):
+def run(root, commit, pin, required, timeout, *, profile="python", test_image=None):
     """Return measured outcomes. Infrastructure errors raise and can be retried."""
     if image_id(pin) != pin:
         reject("The run's pinned image is unavailable")
+    test_pin = test_image or pin
+    if test_pin != pin and image_id(test_pin) != test_pin:
+        reject("The independent test image is unavailable")
+    runtime = PROFILES[profile]
     app_name = "foundry-app-" + uuid.uuid4().hex
     test_name = "foundry-test-" + uuid.uuid4().hex
     cleanup = []
@@ -84,8 +92,8 @@ def run(root, commit, pin, required, timeout):
         project = Path(temporary) / "source"
         project.mkdir()
         snapshot(root, commit, project)
-        if not (project / "app" / "main.py").is_file():
-            reject("The candidate is missing app/main.py")
+        if not (project / "app" / runtime["entry"]).is_file():
+            reject(f"The candidate is missing app/{runtime['entry']}")
         suite = project / "acceptance"
         coverage = coverage_map((suite / "coverage.json").read_bytes(), required)
         harness = Path(__file__).with_name("harness.py")
@@ -93,14 +101,14 @@ def run(root, commit, pin, required, timeout):
         try:
             cleanup.append(app_name)
             must("run", "-d", *options(app_name, "none", project / "app", "/app", "/app"),
-                 pin, "python", "main.py")
+                 pin, runtime["command"], runtime["entry"])
             network = must("container", "inspect", "--format={{.HostConfig.NetworkMode}}", app_name)
             if network != "none":
                 reject("Verification container does not have networking disabled")
             cleanup.append(test_name)
             result = docker("run", *options(test_name, f"container:{app_name}", suite,
                                            "/suite", "/suite"),
-                            pin, "python", "-I", "_foundry_harness.py", timeout=timeout)
+                            test_pin, "python", "-I", "_foundry_harness.py", timeout=timeout)
             if result.returncode not in {0, 1}:
                 reject((result.stderr or "Acceptance runner failed").strip()[-4000:])
             try:
@@ -112,7 +120,7 @@ def run(root, commit, pin, required, timeout):
                 reject("Acceptance runner did not produce a valid report")
             verified = {req: names for req, names in coverage.items() if set(names) <= passed}
             return {
-                "commit": commit, "image": pin, "network": network, "health": healthy,
+                "commit": commit, "image": pin, "test_image": test_pin, "profile": profile, "network": network, "health": healthy,
                 "passed": sorted(passed), "failures": failures, "coverage": verified,
                 "ok": result.returncode == 0 and healthy and not failures
                       and set(verified) == set(required),
@@ -125,7 +133,7 @@ def run(root, commit, pin, required, timeout):
                     pass
 
 
-def package(root, commit):
+def package(root, commit, *, profile="python"):
     output = root / "release.zip"
     temporary_output = root / ".release.zip.tmp"
     with tempfile.TemporaryDirectory(prefix="release-", dir=root) as temporary:
@@ -136,7 +144,7 @@ def package(root, commit):
                 if path.is_file():
                     archive.writestr(zipfile.ZipInfo(path.relative_to(directory).as_posix()),
                                      path.read_bytes(), compress_type=zipfile.ZIP_DEFLATED)
-            archive.writestr(zipfile.ZipInfo("Dockerfile"), DOCKERFILE,
+            archive.writestr(zipfile.ZipInfo("Dockerfile"), DOCKERFILE.format(**PROFILES[profile]),
                              compress_type=zipfile.ZIP_DEFLATED)
             archive.writestr(zipfile.ZipInfo("SOURCE_COMMIT"), commit + "\n")
     os.replace(temporary_output, output)
